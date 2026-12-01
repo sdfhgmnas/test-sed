@@ -925,7 +925,7 @@ body.lightbg .admin-btn{
 </style>
 <style id="v7-skin">
 /* ================================================================
-   v7.2 — "TEAL LIGHT" RESKIN (Verve/FlowPro style, Manrope font)
+   v7.3 — "TEAL LIGHT" RESKIN (Verve/FlowPro style, Manrope font)
    Pure override layer: changes only look, never layout logic.
    Remove this whole block to roll back to v6 look.
    ================================================================ */
@@ -1116,10 +1116,10 @@ try{ if(localStorage.getItem('tasr_ui_look')==='classic'){ document.getElementBy
       <button class="calc-btn eq" data-k="=">=</button>
     </div>
   </div>
-  <!-- v7.2 indicator: tiny dot bottom-center. Visible when user taps any button (briefly). -->
+  <!-- v7.3 indicator: tiny dot bottom-center. Visible when user taps any button (briefly). -->
   <div style="position:absolute;bottom:6px;left:0;right:0;text-align:center;pointer-events:none;font-size:9px;color:#555;letter-spacing:1px">
     <span id="calc-debug" style="display:inline-block;min-width:8px;color:#888"></span>
-    <span style="opacity:.35;margin-left:6px">v7.2</span>
+    <span style="opacity:.35;margin-left:6px">v7.3</span>
   </div>
 </div>
 
@@ -1204,11 +1204,11 @@ try{ if(localStorage.getItem('tasr_ui_look')==='classic'){ document.getElementBy
 <!-- ==================== DASHBOARD SCREEN ==================== -->
 <div id="dash-screen" class="screen">
   <div class="topbar">
-    <div class="brand" id="brand-label"><span style="font-size:10px;color:var(--text-soft);font-weight:500">v7.2</span></div>
+    <div class="brand" id="brand-label"><span style="font-size:10px;color:var(--text-soft);font-weight:500">v7.3</span></div>
     <span id="sync-pill" class="sync-pill sync-online" onclick="manualRefresh()" title="Click to refresh data from server" style="cursor:pointer"><span class="dot"></span><span id="sync-text">Online</span></span>
     <div class="topbar-spacer"></div>
     <div class="who"><b id="who-name">—</b><span id="who-role">—</span></div>
-    <button class="btn ghost small" id="ui-look-btn" onclick="toggleUiLook()" title="Purane aur naye design ke beech switch karein"><i class="ti ti-palette"></i> <span id="ui-look-lbl">Old look</span></button>
+    <button class="btn ghost small" id="ui-look-btn" onclick="toggleUiLook()" title="Switch between the old and new design"><i class="ti ti-palette"></i> <span id="ui-look-lbl">Old look</span></button>
     <button class="btn ghost small" id="logout-btn">Logout</button>
   </div>
 
@@ -1334,38 +1334,38 @@ const FEATURES = [
 // `requires_amount`: manager MUST enter a rupee loss amount when reporting.
 const DEFAULT_LOSSES = [
   // FUEL
-  { code:'fuel_overconsumption', label:'Fuel ka zyada consumption',                category:'fuel',       severity:'critical', requires_amount:true,  sort_order:10 },
-  { code:'fuel_theft',           label:'Fuel chori ya misuse',                     category:'fuel',       severity:'critical', requires_amount:true,  sort_order:20 },
+  { code:'fuel_overconsumption', label:'Excess fuel consumption',                category:'fuel',       severity:'critical', requires_amount:true,  sort_order:10 },
+  { code:'fuel_theft',           label:'Fuel theft or misuse',                     category:'fuel',       severity:'critical', requires_amount:true,  sort_order:20 },
   // VEHICLE / MECHANICAL
-  { code:'tyre_wear',            label:'Tyre ka jaldi ghisna',                     category:'vehicle',    severity:'medium',   requires_amount:false, sort_order:30 },
-  { code:'tyre_damage',          label:'Tyre damage hona',                         category:'vehicle',    severity:'high',     requires_amount:true,  sort_order:40 },
+  { code:'tyre_wear',            label:'Early tyre wear',                     category:'vehicle',    severity:'medium',   requires_amount:false, sort_order:30 },
+  { code:'tyre_damage',          label:'Tyre damage',                         category:'vehicle',    severity:'high',     requires_amount:true,  sort_order:40 },
   { code:'accident',             label:'Vehicle accident',                         category:'vehicle',    severity:'critical', requires_amount:true,  sort_order:50 },
   { code:'breakdown',            label:'Vehicle breakdown',                        category:'vehicle',    severity:'high',     requires_amount:false, sort_order:60 },
-  { code:'maintenance_cost',     label:'Maintenance cost badhna',                  category:'vehicle',    severity:'high',     requires_amount:true,  sort_order:70 },
-  { code:'engine_wear',          label:'Engine, brake aur clutch ka jaldi wear hona', category:'vehicle', severity:'medium',   requires_amount:false, sort_order:80 },
+  { code:'maintenance_cost',     label:'Rising maintenance cost',                  category:'vehicle',    severity:'high',     requires_amount:true,  sort_order:70 },
+  { code:'engine_wear',          label:'Early engine, brake and clutch wear', category:'vehicle', severity:'medium',   requires_amount:false, sort_order:80 },
   // CARGO
-  { code:'cargo_damage',         label:'Cargo damage hona',                        category:'cargo',      severity:'high',     requires_amount:true,  sort_order:90 },
-  { code:'cargo_theft',          label:'Cargo chori ya pilferage',                 category:'cargo',      severity:'critical', requires_amount:true,  sort_order:100 },
+  { code:'cargo_damage',         label:'Cargo damage',                        category:'cargo',      severity:'high',     requires_amount:true,  sort_order:90 },
+  { code:'cargo_theft',          label:'Cargo theft or pilferage',                 category:'cargo',      severity:'critical', requires_amount:true,  sort_order:100 },
   // DELIVERY
-  { code:'delivery_delay',       label:'Delivery delay hona',                      category:'delivery',   severity:'medium',   requires_amount:false, sort_order:110 },
-  { code:'schedule_miss',        label:'Delivery schedule miss hona',              category:'delivery',   severity:'high',     requires_amount:false, sort_order:120 },
+  { code:'delivery_delay',       label:'Delivery delay',                      category:'delivery',   severity:'medium',   requires_amount:false, sort_order:110 },
+  { code:'schedule_miss',        label:'Missed delivery schedule',              category:'delivery',   severity:'high',     requires_amount:false, sort_order:120 },
   { code:'operational_delays',   label:'Operational delays',                       category:'delivery',   severity:'medium',   requires_amount:false, sort_order:130 },
   // COMPLIANCE / LEGAL
-  { code:'traffic_challan',      label:'Traffic challan aur penalties',            category:'compliance', severity:'medium',   requires_amount:true,  sort_order:140 },
-  { code:'safety_violation',     label:'Safety rules ka violation',                category:'compliance', severity:'high',     requires_amount:false, sort_order:150 },
-  { code:'policy_violation',     label:'Company policies ka follow na karna',      category:'compliance', severity:'medium',   requires_amount:false, sort_order:160 },
-  { code:'unauthorized_use',     label:'Vehicle ka unauthorized use',              category:'compliance', severity:'critical', requires_amount:false, sort_order:170 },
-  { code:'wrong_route',          label:'Galat route planning',                     category:'compliance', severity:'low',      requires_amount:false, sort_order:180 },
-  { code:'insurance_claim',      label:'Insurance claim badhna',                   category:'compliance', severity:'high',     requires_amount:true,  sort_order:190 },
+  { code:'traffic_challan',      label:'Traffic challans and penalties',            category:'compliance', severity:'medium',   requires_amount:true,  sort_order:140 },
+  { code:'safety_violation',     label:'Safety rule violation',                category:'compliance', severity:'high',     requires_amount:false, sort_order:150 },
+  { code:'policy_violation',     label:'Company policy not followed',      category:'compliance', severity:'medium',   requires_amount:false, sort_order:160 },
+  { code:'unauthorized_use',     label:'Unauthorized vehicle use',              category:'compliance', severity:'critical', requires_amount:false, sort_order:170 },
+  { code:'wrong_route',          label:'Wrong route planning',                     category:'compliance', severity:'low',      requires_amount:false, sort_order:180 },
+  { code:'insurance_claim',      label:'Rising insurance claims',                   category:'compliance', severity:'high',     requires_amount:true,  sort_order:190 },
   // HR
   { code:'absenteeism',          label:'Driver absenteeism',                       category:'hr',         severity:'medium',   requires_amount:false, sort_order:200 },
   // FINANCIAL
-  { code:'legal_expenses',       label:'Legal expenses badhna',                    category:'financial',  severity:'high',     requires_amount:true,  sort_order:210 },
-  { code:'fleet_productivity',   label:'Fleet productivity kam hona',              category:'financial',  severity:'high',     requires_amount:false, sort_order:220 },
+  { code:'legal_expenses',       label:'Rising legal expenses',                    category:'financial',  severity:'high',     requires_amount:true,  sort_order:210 },
+  { code:'fleet_productivity',   label:'Low fleet productivity',              category:'financial',  severity:'high',     requires_amount:false, sort_order:220 },
   // REPUTATION
   { code:'customer_complaints',  label:'Customer complaints',                      category:'reputation', severity:'medium',   requires_amount:false, sort_order:230 },
-  { code:'customer_loss',        label:'Customers ka loss',                        category:'reputation', severity:'critical', requires_amount:false, sort_order:240 },
-  { code:'reputation_damage',    label:'Company ki reputation kharab hona',        category:'reputation', severity:'high',     requires_amount:false, sort_order:250 },
+  { code:'customer_loss',        label:'Loss of customers',                        category:'reputation', severity:'critical', requires_amount:false, sort_order:240 },
+  { code:'reputation_damage',    label:'Company reputation damage',        category:'reputation', severity:'high',     requires_amount:false, sort_order:250 },
 ];
 
 const LOSS_CATEGORIES = {
@@ -1771,7 +1771,7 @@ function handleCalcInput(e){
     handleCalcInput(e);
   }, evt === 'touchstart' ? { passive: true } : false);
 });
-console.log('[TASR Fuel v7.2] Calc input handlers attached at document level (click + pointerup + touchstart)');
+console.log('[TASR Fuel v7.3] Calc input handlers attached at document level (click + pointerup + touchstart)');
 
 // keyboard support
 document.addEventListener('keydown', e=>{
@@ -5252,8 +5252,8 @@ window.addLossTypeModal = function(){
   const catOptions = Object.keys(LOSS_CATEGORIES).map(c => `<option value="${c}">${LOSS_CATEGORIES[c].icon} ${LOSS_CATEGORIES[c].label}</option>`).join('');
   const sevOptions = Object.keys(SEVERITY_META).map(s => `<option value="${s}">${SEVERITY_META[s].emoji} ${SEVERITY_META[s].label}</option>`).join('');
   openModal('Add Loss Type', `
-    <div class="form-row"><label>Label (Hinglish shown to manager) *</label>
-      <input type="text" id="lt-label" placeholder="e.g. Fuel ka zyada consumption" maxlength="120"></div>
+    <div class="form-row"><label>Label (shown to manager) *</label>
+      <input type="text" id="lt-label" placeholder="e.g. Excess fuel consumption" maxlength="120"></div>
     <div class="form-row"><label>Internal code (unique, lowercase, no spaces) *</label>
       <input type="text" id="lt-code" placeholder="e.g. fuel_overuse" maxlength="60" pattern="[a-z0-9_]+"></div>
     <div class="grid grid-2">
@@ -5347,7 +5347,7 @@ window.restoreLossType = function(id){
 };
 
 // ============================================================
-// OWNER: DRIVER INCIDENTS (basic list — full timeline in v7.2)
+// OWNER: DRIVER INCIDENTS (basic list — full timeline in v7.3)
 // ============================================================
 function renderDriverIncidents(page){
   if(!isFeatureEnabled('driver_timeline')){
@@ -5422,8 +5422,8 @@ function renderDriverIncidents(page){
     .sort((a,b) => b.incidents.length - a.incidents.length);
 
   // Driver × Vehicle days matrix — built from ENTRIES (fuel entries) since that's
-  // what tells us who drove what on which day. Answers "kaunsa driver ne kitne
-  // din kaunsi gaadi chalai".
+  // what tells us who drove what on which day. Answers "which driver drove which
+  // vehicle on how many days".
   const dvMatrix = buildDriverVehicleMatrix();
 
   // Filter dropdown options
@@ -5556,7 +5556,7 @@ function renderDriverIncidents(page){
           <span class="sub">from fuel entries · ${dvMatrix.rows.length} drivers × ${dvMatrix.cols.length} vehicles</span>
         </div>
         <div style="background:#f0fdf4;border:1px solid #86efac;padding:10px 12px;border-radius:6px;margin-bottom:10px;font-size:12px;color:#166534">
-          <b>Kaun sa driver ne kitne din kaunsi gaadi chalai</b> — based on distinct dates when each driver appeared as fuel entry's driver_name for each vehicle. Ignores the incident filters above.
+          <b>Which driver drove which vehicle, and for how many days</b> — based on distinct dates when each driver appeared as fuel entry's driver_name for each vehicle. Ignores the incident filters above.
         </div>
         ${renderDriverVehicleMatrix(dvMatrix)}
       </div>
@@ -6671,7 +6671,7 @@ function renderSettings(page){
       <div style="font-size:11px;color:var(--text-muted);margin-top:8px">
         Wipe button erases local data on this device only — server data is safe.
       </div>
-      <div style="font-size:10px;color:var(--text-soft);margin-top:14px;text-align:right">v7.2</div>
+      <div style="font-size:10px;color:var(--text-soft);margin-top:14px;text-align:right">v7.3</div>
     </div>
   `;
   $('#set-calc').addEventListener('change', e=>{
@@ -7936,7 +7936,7 @@ migrateIdsToUuid();
     brandEl.innerHTML =
       escapeHtml(first) +
       (rest ? ' <span class="accent">'+escapeHtml(rest)+'</span>' : '') +
-      ' <span style="font-size:10px;color:var(--text-soft);font-weight:500">v7.2</span>';
+      ' <span style="font-size:10px;color:var(--text-soft);font-weight:500">v7.3</span>';
   }
   // Page <title> updates only after calculator unlock; calculator stays as "Calculator" disguise.
 })();
