@@ -925,7 +925,7 @@ body.lightbg .admin-btn{
 </style>
 <style id="v7-skin">
 /* ================================================================
-   v7.3 — "TEAL LIGHT" RESKIN (Verve/FlowPro style, Manrope font)
+   v8.0 — "TEAL LIGHT" RESKIN (Verve/FlowPro style, Manrope font)
    Pure override layer: changes only look, never layout logic.
    Remove this whole block to roll back to v6 look.
    ================================================================ */
@@ -1065,7 +1065,117 @@ table tbody tr:hover{background:#f2faf8}
 .login-title,.login-hero-brand{letter-spacing:-0.035em}
 .role-tab.active{color:var(--accent)}
 .pin-btn.pin-ok{background:var(--v7-grad)}
+
+/* ================================================================
+   v8.0 — rail navigation (desktop) / bottom bar (phone),
+   teal table borders, tighter type, overview widgets.
+   Lives inside v7-skin so "Old look" switches it off too.
+   ================================================================ */
+:root{--rail:#042f2e;--rail-w:84px}
+#dash-screen #tabbar .tab .ti{font-size:20px;display:block;line-height:1;margin:0}
+@media(max-width:700px){
+  #dash-screen .topbar{gap:8px;padding:10px 54px 10px 12px !important}
+  #dash-screen .brand{font-size:14px;white-space:nowrap}
+  #dash-screen .brand span{display:none}
+  #dash-screen .who span{display:none}
+  #dash-screen .who b{font-size:12px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ui-look-lbl{display:none}
+  #dash-screen .topbar .btn.small{padding:6px 10px;font-size:12px}
+  #sync-text{display:none}
+}
+.rail-logo{display:none}
+@media(min-width:901px){
+  #dash-screen.active{padding-left:var(--rail-w)}
+  #dash-screen.active > .tabbar{position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);z-index:60;flex-direction:column;align-items:center;gap:3px;padding:12px 0 16px;background:var(--rail);border:0;overflow-y:auto;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #tabbar .rail-logo{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--v7-grad);color:#fff;font-size:22px;margin-bottom:12px;flex:none}
+  #dash-screen .tab{width:72px;flex:none;border:0;border-radius:12px;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#9cbcb8;white-space:normal;text-align:center;line-height:1.15}
+  #dash-screen .tab:hover{background:#0b3d3a;color:#fff}
+  #dash-screen .tab.active{background:#0b3d3a;color:#5eead4;border:0}
+}
+@media(max-width:900px){
+  #dash-screen.active > .tabbar{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;background:var(--rail);border:0;padding:0 4px env(safe-area-inset-bottom,0px);backdrop-filter:none;-webkit-backdrop-filter:none}
+  #dash-screen .tab{flex:1 0 auto;min-width:70px;border:0;padding:9px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#9cbcb8}
+  #dash-screen .tab.active{color:#5eead4;border:0}
+  #pages{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  #dash-screen.active > .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+#dash-screen.active > .fab{position:fixed}
+
+/* Type a touch smaller so pages breathe */
+#dash-screen .section-h h3{font-size:14.5px}
+#dash-screen .kpi .val{font-size:24px}
+#dash-screen .kpi .lbl{font-size:10px}
+
+/* Tables — teal frame, teal header, teal row lines */
+#dash-screen .table-wrap,#dash-screen .sticky-table{border:1px solid #a7d8d0;border-radius:14px}
+#dash-screen table th,#dash-screen .sticky-table thead th{background:#f0fdfa;color:#0f766e;border-bottom:1.5px solid #8fcfc5;font-size:10.5px}
+#dash-screen table td,#dash-screen .sticky-table td{border-bottom:1px solid #d7ece8;font-size:12.5px}
+#dash-screen .sticky-table tbody tr:nth-child(even):not([class*="row-anomaly-"]) > td{background:#fbfefd}
+/* Softer anomaly rows: light tint + coloured stripe instead of solid pink blocks */
+#dash-screen .sticky-table tbody tr.row-anomaly-medium > td,#dash-screen .sticky-table tbody tr.row-anomaly-medium > td.sticky-1{background:#fffbeb !important}
+#dash-screen .sticky-table tbody tr.row-anomaly-high > td,#dash-screen .sticky-table tbody tr.row-anomaly-high > td.sticky-1{background:#fff4e6 !important}
+#dash-screen .sticky-table tbody tr.row-anomaly-critical > td,#dash-screen .sticky-table tbody tr.row-anomaly-critical > td.sticky-1{background:#fef2f2 !important}
+#dash-screen .sticky-table tbody tr[class*="row-anomaly-"]:hover > td,#dash-screen .sticky-table tbody tr[class*="row-anomaly-"]:hover > td.sticky-1{filter:brightness(.98)}
+
 </style>
+
+<style id="v8-truck">
+/* v8.0 tanker-truck bowser cards — works in both looks */
+.v8-tank{border:1px solid rgba(13,148,136,.2);border-radius:16px;padding:12px 14px;background:#fff}
+.v8-tank .th{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.v8-tank .tn{font-weight:800;font-size:14px}
+.v8-tank .tf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;font-size:12px;color:var(--text-muted)}
+.v8-tank .trk{display:block;width:100%;height:auto;max-height:240px}
+.v8-tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.v8-tag.r{background:#dc2626;color:#fff}
+.v8-tag.a{background:#fff6e0;color:#b45309}
+.v8-tag.g{background:#e7f6ee;color:#059669}
+.v8-tank.crit{border-color:#dc2626;background:#fef2f2}
+.v8-tank.blink{animation:v8blink 1.3s ease-in-out infinite}
+@keyframes v8blink{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 6px rgba(220,38,38,.22)}}
+.v8-tank .wave{animation:v8wave 3s linear infinite}
+@keyframes v8wave{to{transform:translateX(-60px)}}
+@media(prefers-reduced-motion:reduce){.v8-tank.blink,.v8-tank .wave{animation:none}}
+.v8-tank .ib{width:30px;height:30px;border-radius:9px;border:1px solid rgba(13,148,136,.25);background:#fff;display:inline-grid;place-items:center;color:var(--text-muted);cursor:pointer}
+.v8-tank .ib:hover{color:var(--text)}
+.v8-tank .refill-btn{font-size:12px;padding:6px 14px;background:var(--accent);color:#fff;border-radius:999px;font-weight:700;border:1px solid var(--accent);cursor:pointer}
+.v8-tank .refill-btn:hover{filter:brightness(.95)}
+.v8-tank.crit .refill-btn{background:#dc2626;border-color:#dc2626}
+.rail-logo{display:none}
+#tabbar .tab .ti{margin-right:4px}
+/* Overview v8 */
+.v8-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.v8-head h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800;color:var(--text)}
+.v8-head p{margin:5px 0 0;color:var(--text-muted);font-size:13.5px}
+.v8-seg{display:inline-flex;background:#e8f2f0;border-radius:10px;padding:3px}
+.v8-seg button{border:0;background:none;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--text-muted);cursor:pointer}
+.v8-seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(4,47,46,.1)}
+.v8-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;margin-top:14px}
+@media(max-width:1000px){.v8-row{grid-template-columns:1fr}}
+.v8-bars{display:grid;align-items:end;height:170px;border-bottom:2px solid var(--text);gap:3px}
+.v8-bar{background:#115e59;border-radius:3px 3px 0 0;min-height:2px}
+.v8-bar.mx{background:var(--accent)}
+.v8-bar.zero{background:#cfe3df}
+.v8-bar:hover{background:#5eead4}
+.v8-bx{display:flex;justify-content:space-between;font-size:11px;color:var(--text-soft);margin-top:6px}
+.v8-tc{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 0;text-align:left;font:inherit;color:inherit}
+.v8-tc[onclick]{cursor:pointer}
+.v8-tc[onclick]:hover .v8-tcn{color:var(--accent-dark)}
+.v8-tcn{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v8-tcb{height:10px;background:#e8f2f0;border-radius:99px;overflow:hidden}
+.v8-tcb i{display:block;height:100%;background:#115e59;border-radius:99px}
+.v8-tcb i.top{background:var(--accent)}
+.v8-tcv{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v8-rv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #d7ece8}
+.v8-rv:first-child{border-top:0;padding-top:2px}
+.v8-rv .vi{width:32px;height:32px;border-radius:10px;background:#e8f2f0;display:grid;place-items:center;font-size:17px;color:var(--text)}
+.v8-rv b{display:block;font-size:13.5px}
+.v8-rv small{font-size:12px;color:var(--text-muted)}
+.v8-rva{display:flex;gap:6px}
+.v8-rva .btn{padding:6px 11px;font-size:12px}
+@media(max-width:700px){.v8-rv{grid-template-columns:auto minmax(0,1fr)}.v8-rva{grid-column:1/-1}}
+</style>
+
 <script>
 /* UI look switch — 'classic' disables the v7 skin, restoring the v6 look.
    Saved per device/browser, so each user picks their own. */
@@ -1116,10 +1226,10 @@ try{ if(localStorage.getItem('tasr_ui_look')==='classic'){ document.getElementBy
       <button class="calc-btn eq" data-k="=">=</button>
     </div>
   </div>
-  <!-- v7.3 indicator: tiny dot bottom-center. Visible when user taps any button (briefly). -->
+  <!-- v8.0 indicator: tiny dot bottom-center. Visible when user taps any button (briefly). -->
   <div style="position:absolute;bottom:6px;left:0;right:0;text-align:center;pointer-events:none;font-size:9px;color:#555;letter-spacing:1px">
     <span id="calc-debug" style="display:inline-block;min-width:8px;color:#888"></span>
-    <span style="opacity:.35;margin-left:6px">v7.3</span>
+    <span style="opacity:.35;margin-left:6px">v8.0</span>
   </div>
 </div>
 
@@ -1204,7 +1314,7 @@ try{ if(localStorage.getItem('tasr_ui_look')==='classic'){ document.getElementBy
 <!-- ==================== DASHBOARD SCREEN ==================== -->
 <div id="dash-screen" class="screen">
   <div class="topbar">
-    <div class="brand" id="brand-label"><span style="font-size:10px;color:var(--text-soft);font-weight:500">v7.3</span></div>
+    <div class="brand" id="brand-label"><span style="font-size:10px;color:var(--text-soft);font-weight:500">v8.0</span></div>
     <span id="sync-pill" class="sync-pill sync-online" onclick="manualRefresh()" title="Click to refresh data from server" style="cursor:pointer"><span class="dot"></span><span id="sync-text">Online</span></span>
     <div class="topbar-spacer"></div>
     <div class="who"><b id="who-name">—</b><span id="who-role">—</span></div>
@@ -1771,7 +1881,7 @@ function handleCalcInput(e){
     handleCalcInput(e);
   }, evt === 'touchstart' ? { passive: true } : false);
 });
-console.log('[TASR Fuel v7.3] Calc input handlers attached at document level (click + pointerup + touchstart)');
+console.log('[TASR Fuel v8.0] Calc input handlers attached at document level (click + pointerup + touchstart)');
 
 // keyboard support
 document.addEventListener('keydown', e=>{
@@ -2944,9 +3054,12 @@ function renderDash(opts){
     state.activeTab = tabs.length ? tabs[0].key : 'overview';
   }
 
-  $('#tabbar').innerHTML = tabs.map(t =>
-    `<button class="tab ${state.activeTab===t.key?'active':''}" data-tab="${t.key}">${t.label}</button>`
+  const TAB_ICONS = {overview:'layout-dashboard',entries:'gas-station',reports:'chart-bar',analysis:'chart-line',incidents:'users',losses:'shield-exclamation',vehicles:'truck',managers:'user-cog',custom:'forms',export:'file-spreadsheet',audit:'history',settings:'settings','new-entry':'circle-plus','my-entries':'list-details','report-loss':'alert-triangle','my-incidents':'clipboard-list'};
+  $('#tabbar').innerHTML = '<div class="rail-logo" aria-hidden="true"><i class="ti ti-gas-station"></i></div>' + tabs.map(t =>
+    `<button class="tab ${state.activeTab===t.key?'active':''}" data-tab="${t.key}"><i class="ti ti-${TAB_ICONS[t.key]||'point'}"></i>${t.label}</button>`
   ).join('');
+  // Phone bottom bar scrolls sideways — keep the active tab in view
+  try { const at = document.querySelector('#tabbar .tab.active'); if(at && window.innerWidth <= 900) at.scrollIntoView({inline:'center', block:'nearest'}); } catch(e){}
 
   $$('#tabbar .tab').forEach(b => b.addEventListener('click', ()=>{
     state.activeTab = b.dataset.tab;
@@ -3043,103 +3156,174 @@ window.openVehicleAnalysis = function(vehicleId){
   renderDash();
 };
 
-// ---------- OWNER: OVERVIEW ----------
-function renderOverview(page){
-  const today = new Date(); today.setHours(0,0,0,0);
-  const t = today.getTime();
-  const todays = state.entries.filter(e=>{
-    const ft = new Date(e.fill_time||e.created_at).getTime();
-    return ft >= t;
-  });
-  const totalLiters = state.entries.reduce((s,e)=>s+(+e.quantity||0),0);
-  const todayLiters = todays.reduce((s,e)=>s+(+e.quantity||0),0);
-  const activeMgrs = state.managers.filter(m=>m.active).length;
+// ---------- OWNER / OPS: OVERVIEW (v8.0) ----------
+// Range-driven KPIs + daily chart + top consumers, tanker-truck bowsers,
+// and a "Needs review" list for mileage anomalies. Review decisions are
+// stored server-side in settings.anomaly_reviews so every device agrees.
+function getAnomalyReviews(){
+  try { return JSON.parse(state.settings.anomaly_reviews || '{}') || {}; } catch(e){ return {}; }
+}
+window.setAnomalyReview = function(entryId, verdict){
+  if(!canEdit()){ toast('Only Admin or Operation Manager can review','err'); return; }
+  const map = getAnomalyReviews();
+  map[entryId] = verdict;
+  const keys = Object.keys(map);
+  if(keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete map[k]);
+  updateSetting('anomaly_reviews', JSON.stringify(map));
+  renderDash();
+  toast(verdict === 'ok' ? 'Marked as fine' : 'Flagged for follow-up', 'ok');
+};
+window.setOverviewRange = function(r){
+  state.ovRange = r;
+  renderDash();
+};
 
-  // Bucket the last 7 days for sparklines on the KPI cards.
-  // Day 0 = today, day 6 = 6 days ago; rendered left-to-right as oldest→newest.
-  const dayBuckets = []; // [{day, count, liters}, ...] length 7, oldest first
-  for(let i = 6; i >= 0; i--){
-    const dayStart = new Date(today); dayStart.setDate(dayStart.getDate() - i);
-    const dayEnd = new Date(dayStart); dayEnd.setDate(dayEnd.getDate() + 1);
-    const inDay = state.entries.filter(e => {
-      const ft = new Date(e.fill_time||e.created_at).getTime();
-      return ft >= dayStart.getTime() && ft < dayEnd.getTime();
-    });
-    dayBuckets.push({
-      day: dayStart,
-      count: inDay.length,
-      liters: inDay.reduce((s,e)=>s+(+e.quantity||0),0),
-    });
+function pendingAnomalies(){
+  if(!isFeatureEnabled('anomaly_detection')) return [];
+  const reviews = getAnomalyReviews();
+  const fulls = state.entries
+    .filter(e => e.fill_type === 'full' && !reviews[e.id])
+    .slice(0, 150);
+  const out = [];
+  for(const e of fulls){
+    const a = detectAnomaly(e);
+    if(a && a.isBadDirection){
+      const my = calcAvg(e, 'full2full');
+      out.push({ e, a, value: my && my.value ? my.value : null });
+    }
   }
-  const sparksOn    = isFeatureEnabled('sparklines');
-  const sparkCount  = sparksOn ? sparkline(dayBuckets.map(b => b.count),  'count')  : '';
-  const sparkLiters = sparksOn ? sparkline(dayBuckets.map(b => b.liters), 'liters') : '';
+  return out;
+}
+
+function renderOverview(page){
+  const range = state.ovRange || '7';
+  const DAY = 86400000;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const t0 = today.getTime();
+  const nDays = range === '30' ? 30 : range === 'today' ? 1 : 7;
+  const rangeStart = t0 - (nDays - 1) * DAY;
+  const et = e => new Date(e.fill_time || e.created_at).getTime();
+  const inRange = state.entries.filter(e => et(e) >= rangeStart);
+  const rangeLiters = inRange.reduce((s,e) => s + (+e.quantity || 0), 0);
+  const rangeLabel = range === 'today' ? 'today' : `last ${nDays} days`;
+
+  // Daily buckets for the chart (always at least 7 days so "Today" still has context)
+  const chartDays = Math.max(nDays, 7);
+  const buckets = [];
+  for(let i = chartDays - 1; i >= 0; i--){
+    const s = t0 - i * DAY, en = s + DAY;
+    const l = state.entries.reduce((sum,e) => { const ft = et(e); return ft >= s && ft < en ? sum + (+e.quantity || 0) : sum; }, 0);
+    buckets.push({ d: new Date(s), l });
+  }
+  const bMax = Math.max(1, ...buckets.map(b => b.l));
+  const chartTotal = buckets.reduce((s,b) => s + b.l, 0);
+  const fd = d => d.toLocaleDateString('en-IN', { day:'2-digit', month:'short' });
+
+  // Top consumers in range
+  const byVeh = {};
+  inRange.forEach(e => {
+    const k = e.vehicle_id || ('name:' + (e.vehicle_name || '—'));
+    byVeh[k] = (byVeh[k] || 0) + (+e.quantity || 0);
+  });
+  const top = Object.entries(byVeh).sort((a,b) => b[1] - a[1]).slice(0, 5);
+  const topMax = top.length ? top[0][1] : 1;
+  const vehOf = k => state.vehicles.find(v => v.id === k);
+
+  // Bowsers
+  const tanks = ['t1','t2'].map(t => {
+    const stock = getBowserStock(t), cap = getBowserCapacity(t);
+    return { t, stock, cap, pct: cap > 0 ? (stock/cap)*100 : 100 };
+  });
+  const stockTotal = tanks.reduce((s,x) => s + x.stock, 0);
+  const capTotal = tanks.reduce((s,x) => s + x.cap, 0);
+  const crit = tanks.filter(x => x.pct < 20);
+  const low = tanks.filter(x => x.pct >= 20 && x.pct < 40);
+
+  const pend = pendingAnomalies();
+  const anomOn = isFeatureEnabled('anomaly_detection');
+
+  const headline = crit.length
+    ? `Bowser ${crit.map(x => x.t.toUpperCase()).join(' & ')} ${crit.length > 1 ? 'are' : 'is'} ${crit.every(x => x.stock <= 0) ? 'empty' : 'critically low'}`
+    : low.length ? `Bowser ${low.map(x => x.t.toUpperCase()).join(' & ')} running low`
+    : 'All bowsers stocked';
+  const sub = anomOn
+    ? (pend.length ? `${pend.length} fill${pend.length === 1 ? '' : 's'} need a mileage check` : 'No fills waiting for review')
+    : `${fmtNum(inRange.length)} entries ${rangeLabel}`;
+
+  const seg = [['today','Today'],['7','7 days'],['30','30 days']]
+    .map(([k,l]) => `<button class="${range === k ? 'on' : ''}" onclick="setOverviewRange('${k}')">${l}</button>`).join('');
+
+  const reviewHtml = !anomOn ? '' : `
+    <div class="section" style="margin-top:14px">
+      <div class="section-h"><h3>Needs review</h3><span class="sub">${pend.length} pending</span></div>
+      ${pend.length ? pend.slice(0, 5).map(({e, a, value}) => {
+        const v = vehOf(e.vehicle_id);
+        const name = v ? (v.reg_no || v.name) : (e.vehicle_name || '—');
+        const isM = a.unit === 'L/hr';
+        return `<div class="v8-rv">
+          <span class="vi"><i class="ti ti-${isM ? 'bulldozer' : 'truck'}"></i></span>
+          <div><b>${escapeHtml(name)}</b><small><b style="display:inline;font-size:12px">${value ? value.toFixed(2) : '—'} ${a.unit}</b> · ${Math.abs(a.deviation).toFixed(0)}% worse than usual (${a.baseline.toFixed(2)}) · ${fmtDT(e.fill_time || e.created_at)}</small></div>
+          ${canEdit() ? `<div class="v8-rva">
+            <button class="btn small ghost" onclick="setAnomalyReview('${e.id}','ok')"><i class="ti ti-check"></i> Looks fine</button>
+            <button class="btn small ghost" style="color:#b45309" onclick="setAnomalyReview('${e.id}','flag')"><i class="ti ti-flag"></i> Flag</button>
+          </div>` : ''}
+        </div>`;
+      }).join('') : `<div class="empty" style="padding:22px"><div class="em"><i class="ti ti-circle-check"></i></div>All clear — no fills waiting for review.</div>`}
+      ${pend.length > 5 ? `<div style="font-size:12px;color:var(--text-muted);margin-top:8px">Showing 5 of ${pend.length}. Review these to see the rest.</div>` : ''}
+    </div>`;
 
   page.innerHTML = `
+    <div class="v8-head">
+      <div><h2>${headline}</h2><p>${sub}</p></div>
+      <div class="v8-seg" role="group" aria-label="Date range">${seg}</div>
+    </div>
+
     <div class="grid grid-3">
       <div class="kpi">
-        <div class="lbl">Today's entries</div>
-        ${sparksOn
-          ? `<div class="kpi-row"><div class="val">${fmtNum(todays.length)}</div>${sparkCount}</div>`
-          : `<div class="val">${fmtNum(todays.length)}</div>`}
-        <div class="sub">${fmtNum(todayLiters, 1)} L${sparksOn?' &nbsp;·&nbsp; 7-day trend':''}</div>
+        <div class="lbl">Diesel ${rangeLabel}</div>
+        <div class="val">${fmtNum(rangeLiters, range === 'today' ? 1 : 0)} L</div>
+        <div class="sub">${fmtNum(inRange.length)} entries${range !== 'today' ? ` · ${fmtNum(rangeLiters / nDays, 0)} L a day` : ''}</div>
       </div>
       <div class="kpi">
-        <div class="lbl">Total entries</div>
-        ${sparksOn
-          ? `<div class="kpi-row"><div class="val">${fmtNum(state.entries.length)}</div>${sparkLiters}</div>`
-          : `<div class="val">${fmtNum(state.entries.length)}</div>`}
-        <div class="sub">${fmtNum(totalLiters, 0)} L all time${sparksOn?' &nbsp;·&nbsp; 7-day L trend':''}</div>
+        <div class="lbl">Mileage anomalies</div>
+        <div class="val" style="${pend.length ? 'color:#b45309' : ''}">${anomOn ? fmtNum(pend.length) : '—'}</div>
+        <div class="sub">${!anomOn ? 'Detection is off' : pend.length ? 'Waiting for review' : 'All normal'}</div>
       </div>
       <div class="kpi">
-        <div class="lbl">Active managers</div>
-        <div class="val">${activeMgrs} / 10</div>
-        <div class="sub">${fmtNum(state.vehicles.filter(v=>v.active!==false).length)} vehicles</div>
+        <div class="lbl">Bowser stock</div>
+        <div class="val" style="${crit.length ? 'color:#dc2626' : ''}">${fmtNum(stockTotal, 0)} L</div>
+        <div class="sub">of ${fmtNum(capTotal, 0)} L in 2 tanks</div>
       </div>
     </div>
 
-    ${(function(){
-      // Low-stock alert banner — checks both bowsers, surfaces the worst one(s).
-      // Admin can disable this banner entirely via Features toggle.
-      if(!isFeatureEnabled('lowstock_alert')) return '';
-      // Critical: <20% full → red. Warning: <40% full → amber. Otherwise hide.
-      const tanks = ['t1','t2'].map(t => {
-        const stock = getBowserStock(t);
-        const cap = getBowserCapacity(t);
-        const pct = cap > 0 ? (stock/cap)*100 : 100;
-        return { t, stock, cap, pct };
-      });
-      const critical = tanks.filter(x => x.pct < 20);
-      const low      = tanks.filter(x => x.pct >= 20 && x.pct < 40);
-      if(critical.length === 0 && low.length === 0) return '';
-      const severe = critical.length > 0;
-      const list = severe ? critical : low;
-      const bg = severe ? '#fef2f2' : '#fef3c7';
-      const border = severe ? '#dc2626' : '#f59e0b';
-      const tcol = severe ? '#991b1b' : '#92400e';
-      const icon = severe ? '<i class="ti ti-alert-triangle"></i>' : '<i class="ti ti-bolt"></i>';
-      const word = severe ? 'critically low' : 'running low';
-      return `
-        <div style="background:${bg};border-left:4px solid ${border};border-radius:8px;padding:12px 14px;margin-top:14px;display:flex;align-items:center;gap:12px">
-          <div style="font-size:22px;line-height:1">${icon}</div>
-          <div style="flex:1">
-            <div style="font-weight:700;color:${tcol};font-size:13px">Bowser ${word}</div>
-            <div style="color:${tcol};font-size:12px;margin-top:2px">
-              ${list.map(x => `Tank ${x.t.toUpperCase()}: <b>${fmtNum(x.stock,1)} L</b> / ${fmtNum(x.cap,0)} L (${x.pct.toFixed(0)}%)`).join(' &nbsp;·&nbsp; ')}
-              ${severe ? ' — refill immediately' : ' — schedule a refill soon'}
-            </div>
-          </div>
-        </div>
-      `;
-    })()}
-
     <div class="section" style="margin-top:14px">
-      <div class="section-h"><h3>Bowser Stock</h3><span class="sub">Live · auto-deducts on each issue</span></div>
+      <div class="section-h"><h3>Bowser Stock</h3><span class="sub">Auto-deducts on each issue</span></div>
       <div class="grid grid-2">
         ${renderBowserCard('t1', true)}
         ${renderBowserCard('t2', true)}
       </div>
     </div>
+
+    <div class="v8-row">
+      <div class="section">
+        <div class="section-h"><h3>Diesel issued, last ${chartDays} days</h3><span class="sub">${fmtNum(chartTotal, 0)} L total</span></div>
+        <div class="v8-bars" style="grid-template-columns:repeat(${chartDays},minmax(0,1fr));gap:${chartDays > 10 ? 3 : 10}px">
+          ${buckets.map(b => `<div class="v8-bar ${b.l === bMax && b.l > 0 ? 'mx' : b.l === 0 ? 'zero' : ''}" style="height:${Math.max(1.5, b.l / bMax * 100)}%" title="${fd(b.d)}: ${fmtNum(b.l, 0)} L"></div>`).join('')}
+        </div>
+        <div class="v8-bx"><span>${fd(buckets[0].d)}</span><span>${fd(buckets[Math.floor(buckets.length/2)].d)}</span><span>${fd(buckets[buckets.length-1].d)}</span></div>
+      </div>
+      <div class="section">
+        <div class="section-h"><h3>Top consumers</h3><span class="sub">${rangeLabel}</span></div>
+        ${top.length ? top.map(([k, l], i) => {
+          const v = vehOf(k);
+          const name = v ? (v.reg_no || v.name) : k.replace(/^name:/, '');
+          const click = v && state.user.role === 'owner' ? ` onclick="openVehicleAnalysis('${v.id}')" title="Open analysis"` : '';
+          return `<button class="v8-tc"${click}><span class="v8-tcn">${escapeHtml(name)}</span><span class="v8-tcb"><i class="${i === 0 ? 'top' : ''}" style="width:${l / topMax * 100}%"></i></span><span class="v8-tcv">${fmtNum(l, 0)} L</span></button>`;
+        }).join('') : `<div class="empty" style="padding:22px">No diesel issued ${rangeLabel}.</div>`}
+      </div>
+    </div>
+
+    ${reviewHtml}
 
     <div class="section" style="margin-top:14px">
       <div class="section-h"><h3>Latest 10 entries</h3><span class="sub">Live across all managers</span></div>
@@ -3148,24 +3332,66 @@ function renderOverview(page){
   `;
 }
 
+// v8.0 — bowser drawn as a tanker truck: transparent tank, blue diesel at the
+// real level, digital pad with % and litres. Critical (<20%) blinks red when
+// the "lowstock_alert" feature is on; low (<40%) turns amber.
+function bowserTruckSVG(tank, stock, cap, level){
+  const p = cap > 0 ? Math.max(0, Math.min(1, stock / cap)) : 0;
+  const top = 22, bot = 104, ly = bot - (bot - top) * p, id = 'bw' + tank;
+  const lcd = level === 'crit' ? '#ff6b6b' : level === 'low' ? '#fbbf24' : '#5eead4';
+  const shell = level === 'crit' ? '#dc2626' : level === 'low' ? '#f59e0b' : '#a7d8d0';
+  const wave = p > 0
+    ? `<path class="wave" d="M-20 ${ly} q15 -4 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 v6 h-300z" fill="#93c5fd" opacity=".7"/>`
+    : '';
+  const ticks = [.25, .5, .75].map(f => `<line x1="232" x2="244" y1="${bot-(bot-top)*f}" y2="${bot-(bot-top)*f}" stroke="#8fa5a2" stroke-width="1.5"/>`).join('');
+  const wheels = [52, 86, 190, 224, 306].map(x => `<circle cx="${x}" cy="116" r="15" fill="#042f2e"/><circle cx="${x}" cy="116" r="6" fill="#e8f2f0"/>`).join('');
+  return `<svg class="trk" viewBox="4 8 340 126" role="img" aria-label="Bowser ${tank.toUpperCase()}: ${stock.toFixed(1)} litres, ${Math.round(p*100)} percent">
+    <defs>
+      <clipPath id="c${id}"><rect x="12" y="${top}" width="236" height="${bot-top}" rx="41"/></clipPath>
+      <linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+      <linearGradient id="h${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect x="8" y="106" width="300" height="7" rx="2" fill="#042f2e" opacity=".85"/>
+    <rect x="12" y="${top}" width="236" height="${bot-top}" rx="41" fill="rgba(219,234,254,.35)"/>
+    <g clip-path="url(#c${id})">
+      <rect x="0" y="${ly}" width="260" height="${bot-ly+2}" fill="url(#g${id})"/>
+      ${wave}
+      <rect x="12" y="${top}" width="236" height="${bot-top}" fill="url(#h${id})"/>
+    </g>
+    <rect x="12" y="${top}" width="236" height="${bot-top}" rx="41" fill="none" stroke="${shell}" stroke-width="3"/>
+    ${ticks}
+    <rect x="70" y="14" width="34" height="8" rx="3" fill="#8fa5a2"/><rect x="160" y="14" width="34" height="8" rx="3" fill="#8fa5a2"/>
+    <rect x="72" y="36" width="116" height="56" rx="9" fill="#0b1f1e" stroke="#1f3b38" stroke-width="2"/>
+    <text x="130" y="63" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-weight="700" font-size="24" fill="${lcd}">${Math.round(p*100)}%</text>
+    <text x="130" y="83" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-weight="600" font-size="13" fill="${lcd}" opacity=".92">${stock.toFixed(1)} L</text>
+    <path d="M262 106V58c0-6 4-10 10-10h32c5 0 8 2 10 6l20 30c2 3 3 6 3 9v13z" fill="#0d9488"/>
+    <path d="M276 56h26c3 0 5 1 6 3l14 22h-46z" fill="#ccfbf1" opacity=".9"/>
+    <rect x="262" y="88" width="75" height="5" fill="#0f766e"/><rect x="330" y="96" width="9" height="6" rx="2" fill="#fde68a"/>
+    <rect x="250" y="64" width="12" height="42" fill="#042f2e" opacity=".7"/>
+    ${wheels}
+  </svg>`;
+}
+
 function renderBowserCard(tank, withRefill){
   const stock = getBowserStock(tank);
   const cap = getBowserCapacity(tank);
   const pct = cap > 0 ? Math.min(100, (stock/cap)*100) : 0;
-  const color = pct < 20 ? 'var(--danger)' : pct < 50 ? 'var(--warn)' : 'var(--success)';
+  const level = pct < 20 ? 'crit' : pct < 40 ? 'low' : '';
+  const blink = level === 'crit' && isFeatureEnabled('lowstock_alert');
+  const tag = level === 'crit'
+    ? `<span class="v8-tag r"><i class="ti ti-alert-triangle"></i> ${stock <= 0 ? 'Empty' : 'Refill now'}</span>`
+    : level === 'low' ? `<span class="v8-tag a">Low stock</span>`
+    : `<span class="v8-tag g">OK</span>`;
   return `
-    <div class="bowser-card">
-      <div class="bowser-h">
-        <div class="bn">Bowser ${tank.toUpperCase()}</div>
-        <div class="bv"><b>${stock.toFixed(1)}</b> / ${cap.toFixed(0)} L</div>
-      </div>
-      <div class="bowser-bar"><div class="bowser-fill" style="width:${pct}%;background:${color}"></div></div>
-      <div class="bowser-meta">
-        <span>${pct.toFixed(0)}% full</span>
-        ${withRefill ? `<div style="display:flex;gap:6px">
-          <button class="refill-btn ghost" onclick="overrideStockModal('${tank}')" title="Set exact stock value"><i class="ti ti-pencil"></i> Override</button>
+    <div class="v8-tank ${level} ${blink ? 'blink' : ''}">
+      <div class="th"><span class="tn">Bowser ${tank.toUpperCase()}</span>${tag}</div>
+      ${bowserTruckSVG(tank, stock, cap, level)}
+      <div class="tf">
+        <span>of ${fmtNum(cap, 0)} L capacity</span>
+        ${withRefill ? `<span style="display:flex;gap:6px;align-items:center">
+          <button class="ib" onclick="overrideStockModal('${tank}')" title="Override stock (corrections only)" aria-label="Override stock"><i class="ti ti-adjustments"></i></button>
           <button class="refill-btn" onclick="refillBowserModal('${tank}')">+ Refill</button>
-        </div>` : ''}
+        </span>` : ''}
       </div>
     </div>
   `;
@@ -5347,7 +5573,7 @@ window.restoreLossType = function(id){
 };
 
 // ============================================================
-// OWNER: DRIVER INCIDENTS (basic list — full timeline in v7.3)
+// OWNER: DRIVER INCIDENTS (basic list — full timeline in v8.0)
 // ============================================================
 function renderDriverIncidents(page){
   if(!isFeatureEnabled('driver_timeline')){
@@ -6671,7 +6897,7 @@ function renderSettings(page){
       <div style="font-size:11px;color:var(--text-muted);margin-top:8px">
         Wipe button erases local data on this device only — server data is safe.
       </div>
-      <div style="font-size:10px;color:var(--text-soft);margin-top:14px;text-align:right">v7.3</div>
+      <div style="font-size:10px;color:var(--text-soft);margin-top:14px;text-align:right">v8.0</div>
     </div>
   `;
   $('#set-calc').addEventListener('change', e=>{
@@ -7936,7 +8162,7 @@ migrateIdsToUuid();
     brandEl.innerHTML =
       escapeHtml(first) +
       (rest ? ' <span class="accent">'+escapeHtml(rest)+'</span>' : '') +
-      ' <span style="font-size:10px;color:var(--text-soft);font-weight:500">v7.3</span>';
+      ' <span style="font-size:10px;color:var(--text-soft);font-weight:500">v8.0</span>';
   }
   // Page <title> updates only after calculator unlock; calculator stays as "Calculator" disguise.
 })();
